@@ -1,5 +1,6 @@
 import heroBg from "@/assets/hero-bg.jpg";
-import { Github, Linkedin, Mail, ExternalLink, ChevronDown, Code2 } from "lucide-react";
+import profilePhoto from "@/assets/profile.jpg";
+import { Github, Linkedin, Mail, ChevronDown, Code2 } from "lucide-react";
 
 export default function Hero() {
   const scrollDown = () =>
@@ -24,7 +25,7 @@ export default function Hero() {
       </div>
 
       <div className="container mx-auto px-6 pt-24 pb-16 relative z-10">
-        <div className="max-w-3xl">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20 max-w-5xl">
           {/* Label */}
           <div
             className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold mb-6 reveal"
