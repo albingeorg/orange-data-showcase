@@ -24,114 +24,153 @@ export default function Hero() {
         />
       </div>
 
-      <div className="container mx-auto px-6 pt-24 pb-16 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20 max-w-5xl">
-          {/* Label */}
-          <div
-            className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold mb-6 reveal"
-            style={{
-              background: "hsl(var(--brand-orange-light))",
-              color: "hsl(var(--brand-orange-dark))",
-              border: "1px solid hsl(var(--brand-orange) / 0.25)",
-            }}
-          >
-            <span
-              className="w-2 h-2 rounded-full animate-pulse"
-              style={{ background: "hsl(var(--brand-orange))" }}
-            />
-            Open to Opportunities · AI/ML Engineer
-          </div>
+      <div className="container mx-auto px-6 pt-24 pb-28 relative z-10">
+        <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16 max-w-5xl mx-auto">
 
-          {/* Name */}
-          <h1
-            className="font-bold mb-4 reveal delay-100"
-            style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: "clamp(2.8rem, 6vw, 5rem)",
-              lineHeight: 1.08,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Albin{" "}
-            <span className="gradient-text">George</span>
-          </h1>
-
-          {/* Tagline */}
-          <p
-            className="text-xl md:text-2xl font-light mb-6 reveal delay-200"
-            style={{ color: "hsl(var(--muted-foreground))" }}
-          >
-            Data Scientist · AI/ML Engineer · LLM Builder
-          </p>
-
-          {/* Bio */}
-          <p
-            className="text-base md:text-lg leading-relaxed mb-8 max-w-xl reveal delay-300"
-            style={{ color: "hsl(var(--foreground) / 0.7)" }}
-          >
-            B.Tech CSE student at Bennett University (GPA 9.58 / 10) specialising
-            in machine learning, RAG pipelines, and scalable data engineering.
-            Previously interned at NIC & Celebel Technology.
-          </p>
-
-          {/* CTAs */}
-          <div className="flex flex-wrap gap-4 mb-10 reveal delay-400">
-            <a href="#projects" className="btn-primary">
-              View Projects
-            </a>
-            <a
-              href="https://github.com/albingeorg"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-outline"
+          {/* ── Left: Text content ── */}
+          <div className="flex-1 min-w-0">
+            {/* Label */}
+            <div
+              className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold mb-6 reveal"
+              style={{
+                background: "hsl(var(--brand-orange-light))",
+                color: "hsl(var(--brand-orange-dark))",
+                border: "1px solid hsl(var(--brand-orange) / 0.25)",
+              }}
             >
-              <Github size={16} /> GitHub
-            </a>
-          </div>
+              <span
+                className="w-2 h-2 rounded-full animate-pulse"
+                style={{ background: "hsl(var(--brand-orange))" }}
+              />
+              Open to Opportunities · AI/ML Engineer
+            </div>
 
-          {/* Social links */}
-          <div className="flex items-center gap-5 reveal delay-500">
-            {[
-              {
-                icon: <Github size={18} />,
-                href: "https://github.com/albingeorg",
-                label: "GitHub",
-              },
-              {
-                icon: <Linkedin size={18} />,
-                href: "https://www.linkedin.com/in/georgealbin",
-                label: "LinkedIn",
-              },
-              {
-                icon: <Mail size={18} />,
-                href: "mailto:georgealbin58@gmail.com",
-                label: "Email",
-              },
-              {
-                icon: <Code2 size={18} />,
-                href: "https://leetcode.com/u/albinwise/",
-                label: "LeetCode",
-              },
-            ].map((s) => (
+            {/* Name */}
+            <h1
+              className="font-bold mb-4 reveal delay-100"
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontSize: "clamp(2.8rem, 5vw, 4.5rem)",
+                lineHeight: 1.08,
+                letterSpacing: "-0.02em",
+              }}
+            >
+              Albin{" "}
+              <span className="gradient-text">George</span>
+            </h1>
+
+            {/* Tagline */}
+            <p
+              className="text-xl md:text-2xl font-light mb-6 reveal delay-200"
+              style={{ color: "hsl(var(--muted-foreground))" }}
+            >
+              Data Scientist · AI/ML Engineer · LLM Builder
+            </p>
+
+            {/* Bio */}
+            <p
+              className="text-base md:text-lg leading-relaxed mb-8 max-w-xl reveal delay-300"
+              style={{ color: "hsl(var(--foreground) / 0.7)" }}
+            >
+              B.Tech CSE student at Bennett University (GPA 9.58 / 10) specialising
+              in machine learning, RAG pipelines, and scalable data engineering.
+              Previously interned at NIC & Celebel Technology.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-4 mb-10 reveal delay-400">
+              <a href="#projects" className="btn-primary">
+                View Projects
+              </a>
               <a
-                key={s.label}
-                href={s.href}
+                href="https://github.com/albingeorg"
                 target="_blank"
                 rel="noreferrer"
-                aria-label={s.label}
-                className="transition-all duration-200 hover:scale-110"
-                style={{ color: "hsl(var(--muted-foreground))" }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.color = "hsl(var(--brand-orange))")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "hsl(var(--muted-foreground))")
-                }
+                className="btn-outline"
               >
-                {s.icon}
+                <Github size={16} /> GitHub
               </a>
-            ))}
+            </div>
+
+            {/* Social links */}
+            <div className="flex items-center gap-5 reveal delay-500">
+              {[
+                {
+                  icon: <Github size={18} />,
+                  href: "https://github.com/albingeorg",
+                  label: "GitHub",
+                },
+                {
+                  icon: <Linkedin size={18} />,
+                  href: "https://www.linkedin.com/in/georgealbin",
+                  label: "LinkedIn",
+                },
+                {
+                  icon: <Mail size={18} />,
+                  href: "mailto:georgealbin58@gmail.com",
+                  label: "Email",
+                },
+                {
+                  icon: <Code2 size={18} />,
+                  href: "https://leetcode.com/u/albinwise/",
+                  label: "LeetCode",
+                },
+              ].map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  className="transition-all duration-200 hover:scale-110"
+                  style={{ color: "hsl(var(--muted-foreground))" }}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.color = "hsl(var(--brand-orange))")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.color = "hsl(var(--muted-foreground))")
+                  }
+                >
+                  {s.icon}
+                </a>
+              ))}
+            </div>
           </div>
+
+          {/* ── Right: Profile photo ── */}
+          <div className="flex-shrink-0 reveal delay-200">
+            <div className="relative">
+              {/* Decorative ring */}
+              <div
+                className="absolute -inset-3 rounded-full opacity-30"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)), hsl(var(--brand-orange-light)), hsl(var(--brand-orange)))",
+                }}
+              />
+              {/* Orange accent blob */}
+              <div
+                className="absolute -bottom-4 -right-4 w-24 h-24 rounded-full blur-2xl opacity-40"
+                style={{ background: "hsl(var(--brand-orange))" }}
+              />
+              {/* Photo */}
+              <div
+                className="relative w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden"
+                style={{
+                  boxShadow:
+                    "0 8px 40px hsl(var(--brand-orange) / 0.25), 0 2px 12px hsl(0 0% 0% / 0.12)",
+                  border: "4px solid hsl(0 0% 100%)",
+                }}
+              >
+                <img
+                  src={profilePhoto}
+                  alt="Albin George"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -144,11 +183,7 @@ export default function Hero() {
             { val: "Dean's List", label: "4× Semesters" },
           ].map((s) => (
             <div key={s.label}>
-              <div
-                className="text-xl font-bold gradient-text"
-              >
-                {s.val}
-              </div>
+              <div className="text-xl font-bold gradient-text">{s.val}</div>
               <div
                 className="text-xs font-medium"
                 style={{ color: "hsl(var(--muted-foreground))" }}
