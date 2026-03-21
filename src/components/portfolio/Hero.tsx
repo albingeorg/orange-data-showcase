@@ -140,22 +140,27 @@ export default function Hero() {
           {/* ── Right: Profile photo ── */}
           <div className="flex-shrink-0 reveal delay-200">
             <div className="relative">
-              {/* Decorative ring */}
+              {/* Decorative corner accent */}
               <div
-                className="absolute -inset-3 rounded-full opacity-30"
+                className="absolute -inset-2 rounded-2xl opacity-40"
                 style={{
                   background:
-                    "conic-gradient(from 0deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)), hsl(var(--brand-orange-light)), hsl(var(--brand-orange)))",
+                    "linear-gradient(135deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)), transparent 60%)",
                 }}
               />
-              {/* Orange accent blob */}
+              {/* Bottom-right orange accent blob */}
               <div
-                className="absolute -bottom-4 -right-4 w-24 h-24 rounded-full blur-2xl opacity-40"
+                className="absolute -bottom-5 -right-5 w-28 h-28 rounded-full blur-2xl opacity-40"
                 style={{ background: "hsl(var(--brand-orange))" }}
+              />
+              {/* Top-left subtle accent */}
+              <div
+                className="absolute -top-4 -left-4 w-16 h-16 rounded-full blur-xl opacity-25"
+                style={{ background: "hsl(var(--brand-amber))" }}
               />
               {/* Photo */}
               <div
-                className="relative w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden"
+                className="relative w-56 h-64 md:w-72 md:h-80 lg:w-80 lg:h-96 rounded-2xl overflow-hidden"
                 style={{
                   boxShadow:
                     "0 8px 40px hsl(var(--brand-orange) / 0.25), 0 2px 12px hsl(0 0% 0% / 0.12)",
