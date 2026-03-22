@@ -1,4 +1,5 @@
-import { ExternalLink, Github, Bot, FileQuestion, TrendingUp } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
+import { ExternalLink, Github, FileQuestion, TrendingUp, ChevronLeft, ChevronRight } from "lucide-react";
 
 const projects = [
   {
@@ -34,6 +35,35 @@ const projects = [
 ];
 
 export default function Projects() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const checkScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 10);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
+  };
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    checkScroll();
+    el.addEventListener("scroll", checkScroll);
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      el.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, []);
+
+  const scroll = (dir: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir === "left" ? -340 : 340, behavior: "smooth" });
+  };
+
   return (
     <section id="projects" className="section-pad bg-background">
       <div className="container mx-auto px-6">
@@ -53,115 +83,141 @@ export default function Projects() {
           </p>
         </div>
 
-        {/* Horizontal scroll container */}
+        {/* Scroll container with arrows */}
         <div className="relative">
           {/* Fade edges */}
           <div
-            className="absolute left-0 top-0 bottom-0 w-8 z-10 pointer-events-none"
+            className="absolute left-0 top-0 bottom-0 w-12 z-10 pointer-events-none"
             style={{ background: "linear-gradient(to right, hsl(var(--background)), transparent)" }}
           />
           <div
-            className="absolute right-0 top-0 bottom-0 w-8 z-10 pointer-events-none"
+            className="absolute right-0 top-0 bottom-0 w-12 z-10 pointer-events-none"
             style={{ background: "linear-gradient(to left, hsl(var(--background)), transparent)" }}
           />
 
+          {/* Left Arrow */}
+          <button
+            onClick={() => scroll("left")}
+            disabled={!canScrollLeft}
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 shadow-md"
+            style={{
+              background: canScrollLeft ? "hsl(var(--brand-orange))" : "hsl(var(--muted))",
+              color: canScrollLeft ? "hsl(0 0% 100%)" : "hsl(var(--muted-foreground))",
+              opacity: canScrollLeft ? 1 : 0.4,
+              cursor: canScrollLeft ? "pointer" : "default",
+            }}
+            aria-label="Scroll left"
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          {/* Right Arrow */}
+          <button
+            onClick={() => scroll("right")}
+            disabled={!canScrollRight}
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 shadow-md"
+            style={{
+              background: canScrollRight ? "hsl(var(--brand-orange))" : "hsl(var(--muted))",
+              color: canScrollRight ? "hsl(0 0% 100%)" : "hsl(var(--muted-foreground))",
+              opacity: canScrollRight ? 1 : 0.4,
+              cursor: canScrollRight ? "pointer" : "default",
+            }}
+            aria-label="Scroll right"
+          >
+            <ChevronRight size={18} />
+          </button>
+
+          {/* Scrollable cards */}
           <div
-            className="flex gap-5 overflow-x-auto pb-4 scroll-smooth"
+            ref={scrollRef}
+            className="flex gap-5 overflow-x-auto pb-4 px-6 scroll-smooth"
             style={{
               scrollbarWidth: "thin",
               scrollbarColor: "hsl(var(--brand-orange) / 0.4) hsl(var(--brand-orange-light))",
             }}
           >
-          {projects.map((proj, i) => (
-            <div
-              key={i}
-              className={`portfolio-card flex flex-col flex-shrink-0 w-80 reveal delay-${i * 150 + 100} ${
-                proj.highlight
-                  ? "border-2"
-                  : ""
-              }`}
-              style={
-                proj.highlight
-                  ? { borderColor: "hsl(var(--brand-orange) / 0.5)" }
-                  : {}
-              }
-            >
-              {proj.highlight && (
+            {projects.map((proj, i) => (
+              <div
+                key={i}
+                className={`portfolio-card flex flex-col flex-shrink-0 w-80 reveal delay-${i * 150 + 100} ${
+                  proj.highlight ? "border-2" : ""
+                }`}
+                style={
+                  proj.highlight
+                    ? { borderColor: "hsl(var(--brand-orange) / 0.5)" }
+                    : {}
+                }
+              >
+                {proj.highlight && (
+                  <div
+                    className="text-xs font-semibold px-2 py-0.5 rounded-full self-start mb-3"
+                    style={{
+                      background: "hsl(var(--brand-orange))",
+                      color: "hsl(0 0% 100%)",
+                    }}
+                  >
+                    Featured
+                  </div>
+                )}
+
                 <div
-                  className="text-xs font-semibold px-2 py-0.5 rounded-full self-start mb-3"
+                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
                   style={{
-                    background: "hsl(var(--brand-orange))",
-                    color: "hsl(0 0% 100%)",
+                    background: "hsl(var(--brand-orange-light))",
+                    color: "hsl(var(--brand-orange))",
                   }}
                 >
-                  Featured
+                  {proj.icon}
                 </div>
-              )}
 
-              {/* Icon */}
-              <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
-                style={{
-                  background: "hsl(var(--brand-orange-light))",
-                  color: "hsl(var(--brand-orange))",
-                }}
-              >
-                {proj.icon}
+                <h3 className="font-bold text-base mb-0.5">{proj.title}</h3>
+                <p
+                  className="text-xs font-medium mb-3"
+                  style={{ color: "hsl(var(--brand-orange))" }}
+                >
+                  {proj.subtitle}
+                </p>
+                <p
+                  className="text-sm leading-relaxed flex-1 mb-5"
+                  style={{ color: "hsl(var(--foreground) / 0.68)" }}
+                >
+                  {proj.description}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {proj.tags.map((t) => (
+                    <span key={t} className="skill-badge">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={proj.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold mt-auto transition-colors"
+                  style={{ color: "hsl(var(--brand-orange))" }}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.color = "hsl(var(--brand-orange-dark))")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.color = "hsl(var(--brand-orange))")
+                  }
+                >
+                  View on GitHub <ExternalLink size={12} />
+                </a>
               </div>
-
-              <h3 className="font-bold text-base mb-0.5">{proj.title}</h3>
-              <p
-                className="text-xs font-medium mb-3"
-                style={{ color: "hsl(var(--brand-orange))" }}
-              >
-                {proj.subtitle}
-              </p>
-              <p
-                className="text-sm leading-relaxed flex-1 mb-5"
-                style={{ color: "hsl(var(--foreground) / 0.68)" }}
-              >
-                {proj.description}
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5 mb-5">
-                {proj.tags.map((t) => (
-                  <span key={t} className="skill-badge">
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              {/* Link */}
-              <a
-                href={proj.link}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold mt-auto transition-colors"
-                style={{ color: "hsl(var(--brand-orange))" }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.color =
-                    "hsl(var(--brand-orange-dark))")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "hsl(var(--brand-orange))")
-                }
-              >
-                View on GitHub <ExternalLink size={12} />
-              </a>
-            </div>
-          ))}
-          </div>{/* end flex scroll */}
-        </div>{/* end relative wrapper */}
+            ))}
+          </div>
+        </div>
 
         {/* Publication */}
         <div className="mt-10 portfolio-card reveal delay-400">
           <div className="flex items-start gap-4">
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg"
-              style={{
-                background: "hsl(var(--brand-orange-light))",
-              }}
+              style={{ background: "hsl(var(--brand-orange-light))" }}
             >
               📄
             </div>
@@ -173,16 +229,14 @@ export default function Projects() {
                 Research Publication
               </span>
               <h3 className="font-bold text-base mt-1 mb-2">
-                Enhancing Educational Assessment: Seymor Quiz Platform's
-                Adaptive Approach
+                Enhancing Educational Assessment: Seymor Quiz Platform's Adaptive Approach
               </h3>
               <p
                 className="text-sm"
                 style={{ color: "hsl(var(--foreground) / 0.68)" }}
               >
-                Research focused on overcoming limitations of static quiz
-                platforms by building an adaptive system using C++ and advanced
-                Data Structures, enabling personalised learning pathways.
+                Research focused on overcoming limitations of static quiz platforms by building an
+                adaptive system using C++ and advanced Data Structures, enabling personalised learning pathways.
               </p>
               <div className="flex gap-2 mt-3">
                 {["C++", "Data Structures", "Adaptive Learning"].map((t) => (
