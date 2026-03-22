@@ -2,37 +2,73 @@ const skillGroups = [
   {
     category: "Languages",
     icon: "⌨️",
-    skills: ["Python", "C++"],
+    skills: [
+      { name: "Python", logo: "https://cdn.simpleicons.org/python/3776AB" },
+      { name: "C++", logo: "https://cdn.simpleicons.org/cplusplus/00599C" },
+    ],
     color: "from-orange-400 to-amber-400",
   },
   {
     category: "Machine Learning",
     icon: "🧠",
-    skills: ["TensorFlow", "NLP", "Hugging Face", "FAISS", "Pinecone", "LangChain", "LlamaIndex"],
+    skills: [
+      { name: "TensorFlow", logo: "https://cdn.simpleicons.org/tensorflow/FF6F00" },
+      { name: "NLP", logo: null },
+      { name: "Hugging Face", logo: null },
+      { name: "FAISS", logo: null },
+      { name: "Pinecone", logo: null },
+      { name: "LangChain", logo: null },
+      { name: "LlamaIndex", logo: null },
+    ],
     color: "from-orange-500 to-orange-400",
   },
   {
     category: "Web Development",
     icon: "🌐",
-    skills: ["HTML", "CSS", "JavaScript", "Flask", "FastAPI", "MySQL", "MongoDB"],
+    skills: [
+      { name: "HTML", logo: "https://cdn.simpleicons.org/html5/E34F26" },
+      { name: "CSS", logo: "https://cdn.simpleicons.org/css3/1572B6" },
+      { name: "JavaScript", logo: "https://cdn.simpleicons.org/javascript/F7DF1E" },
+      { name: "Flask", logo: "https://cdn.simpleicons.org/flask/000000" },
+      { name: "FastAPI", logo: "https://cdn.simpleicons.org/fastapi/009688" },
+      { name: "MySQL", logo: "https://cdn.simpleicons.org/mysql/4479A1" },
+      { name: "MongoDB", logo: "https://cdn.simpleicons.org/mongodb/47A248" },
+    ],
     color: "from-amber-500 to-orange-400",
   },
   {
     category: "Data Analytics",
     icon: "📊",
-    skills: ["Power BI", "Excel", "Pandas", "NumPy"],
+    skills: [
+      { name: "Power BI", logo: "https://cdn.simpleicons.org/powerbi/F2C811" },
+      { name: "Excel", logo: "https://cdn.simpleicons.org/microsoftexcel/217346" },
+      { name: "Pandas", logo: "https://cdn.simpleicons.org/pandas/150458" },
+      { name: "NumPy", logo: "https://cdn.simpleicons.org/numpy/013243" },
+    ],
     color: "from-orange-400 to-amber-500",
   },
   {
     category: "Big Data",
     icon: "🔧",
-    skills: ["Hadoop", "PySpark", "Hive", "Pig"],
+    skills: [
+      { name: "Hadoop", logo: null },
+      { name: "PySpark", logo: "https://cdn.simpleicons.org/apachespark/E25A1C" },
+      { name: "Hive", logo: null },
+      { name: "Pig", logo: null },
+    ],
     color: "from-amber-400 to-orange-500",
   },
   {
     category: "Tools & Others",
     icon: "🛠️",
-    skills: ["Git", "GitHub", "Jupyter", "LaTeX", "JIRA", "Streamlit"],
+    skills: [
+      { name: "Git", logo: "https://cdn.simpleicons.org/git/F05032" },
+      { name: "GitHub", logo: "https://cdn.simpleicons.org/github/181717" },
+      { name: "Jupyter", logo: "https://cdn.simpleicons.org/jupyter/F37626" },
+      { name: "LaTeX", logo: "https://cdn.simpleicons.org/latex/008080" },
+      { name: "JIRA", logo: "https://cdn.simpleicons.org/jira/0052CC" },
+      { name: "Streamlit", logo: "https://cdn.simpleicons.org/streamlit/FF4B4B" },
+    ],
     color: "from-orange-500 to-amber-400",
   },
 ];
@@ -44,6 +80,32 @@ const softSkills = [
   { label: "Public Speaking", icon: "🎤" },
   { label: "Time Management", icon: "⏱️" },
 ];
+
+function SkillPill({ skill }: { skill: { name: string; logo: string | null } }) {
+  return (
+    <span
+      className="skill-badge group/pill flex items-center gap-1.5 transition-all duration-200 hover:scale-105"
+      style={{
+        boxShadow: "0 1px 4px hsl(var(--brand-orange) / 0.08)",
+      }}
+    >
+      {skill.logo ? (
+        <img
+          src={skill.logo}
+          alt={skill.name}
+          className="w-3.5 h-3.5 object-contain flex-shrink-0"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+        />
+      ) : (
+        <span className="w-3.5 h-3.5 rounded-sm flex-shrink-0 flex items-center justify-center text-[8px]"
+          style={{ background: "hsl(var(--brand-orange) / 0.2)", color: "hsl(var(--brand-orange))" }}>
+          ✦
+        </span>
+      )}
+      {skill.name}
+    </span>
+  );
+}
 
 export default function Skills() {
   return (
@@ -96,29 +158,47 @@ export default function Skills() {
 
               <div className="p-6">
                 {/* Category header */}
-                <div className="flex items-center gap-3 mb-5">
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0"
-                    style={{ background: "hsl(var(--brand-orange-light))" }}
-                  >
-                    {group.icon}
+                <div className="flex items-center justify-between mb-5">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0"
+                      style={{ background: "hsl(var(--brand-orange-light))" }}
+                    >
+                      {group.icon}
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-sm" style={{ color: "hsl(var(--foreground))" }}>
+                        {group.category}
+                      </h3>
+                      <p className="text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>
+                        {group.skills.length} skills
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-sm" style={{ color: "hsl(var(--foreground))" }}>
-                      {group.category}
-                    </h3>
-                    <p className="text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>
-                      {group.skills.length} skills
-                    </p>
+                  {/* Logo strip for skills that have logos */}
+                  <div className="flex -space-x-1.5">
+                    {group.skills.filter(s => s.logo).slice(0, 4).map((s) => (
+                      <div
+                        key={s.name}
+                        className="w-6 h-6 rounded-full border-2 bg-white flex items-center justify-center"
+                        style={{ borderColor: "hsl(var(--background))" }}
+                        title={s.name}
+                      >
+                        <img
+                          src={s.logo!}
+                          alt={s.name}
+                          className="w-3.5 h-3.5 object-contain"
+                          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                        />
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* Skill badges */}
+                {/* Skill badges with logos */}
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
-                    <span key={skill} className="skill-badge">
-                      {skill}
-                    </span>
+                    <SkillPill key={skill.name} skill={skill} />
                   ))}
                 </div>
               </div>
@@ -146,7 +226,7 @@ export default function Skills() {
               {softSkills.map((s) => (
                 <span
                   key={s.label}
-                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium border transition-all duration-200 cursor-default"
+                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium border transition-all duration-200 cursor-default hover:scale-105"
                   style={{
                     borderColor: "hsl(var(--brand-orange) / 0.25)",
                     color: "hsl(var(--brand-orange-dark))",
