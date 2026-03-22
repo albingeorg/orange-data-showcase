@@ -53,11 +53,29 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        {/* Horizontal scroll container */}
+        <div className="relative">
+          {/* Fade edges */}
+          <div
+            className="absolute left-0 top-0 bottom-0 w-8 z-10 pointer-events-none"
+            style={{ background: "linear-gradient(to right, hsl(var(--background)), transparent)" }}
+          />
+          <div
+            className="absolute right-0 top-0 bottom-0 w-8 z-10 pointer-events-none"
+            style={{ background: "linear-gradient(to left, hsl(var(--background)), transparent)" }}
+          />
+
+          <div
+            className="flex gap-5 overflow-x-auto pb-4 scroll-smooth"
+            style={{
+              scrollbarWidth: "thin",
+              scrollbarColor: "hsl(var(--brand-orange) / 0.4) hsl(var(--brand-orange-light))",
+            }}
+          >
           {projects.map((proj, i) => (
             <div
               key={i}
-              className={`portfolio-card flex flex-col reveal delay-${i * 150 + 100} ${
+              className={`portfolio-card flex flex-col flex-shrink-0 w-80 reveal delay-${i * 150 + 100} ${
                 proj.highlight
                   ? "border-2"
                   : ""
