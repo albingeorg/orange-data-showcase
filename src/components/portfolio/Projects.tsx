@@ -151,7 +151,8 @@ export default function Projects() {
               </a>
             </div>
           ))}
-        </div>
+          </div>{/* end flex scroll */}
+        </div>{/* end relative wrapper */}
 
         {/* Publication */}
         <div className="mt-10 portfolio-card reveal delay-400">
