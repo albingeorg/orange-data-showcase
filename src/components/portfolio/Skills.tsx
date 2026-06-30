@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Sparkles, ArrowRight, Code2 } from "lucide-react";
+import { Sparkles, ArrowRight, Code2, LayoutGrid, Brain, Database, Wrench } from "lucide-react";
 
 const skillGroups = [
   {
     category: "Programming & Machine Learning",
-    icon: "🧠",
+    icon: Brain,
+    accent: "brand-orange",
     skills: [
       { name: "Python", logo: "https://cdn.simpleicons.org/python/3776AB" },
       { name: "C++", logo: "https://cdn.simpleicons.org/cplusplus/00599C" },
@@ -19,7 +20,8 @@ const skillGroups = [
   },
   {
     category: "Data, Analytics & Big Data",
-    icon: "📊",
+    icon: Database,
+    accent: "brand-amber",
     skills: [
       { name: "Power BI", logo: "https://cdn.simpleicons.org/powerbi/F2C811" },
       { name: "Excel", logo: "https://cdn.simpleicons.org/microsoftexcel/217346" },
@@ -33,7 +35,8 @@ const skillGroups = [
   },
   {
     category: "Development, Web & Tools",
-    icon: "🛠️",
+    icon: Wrench,
+    accent: "brand-orange-dark",
     skills: [
       { name: "HTML", logo: "https://cdn.simpleicons.org/html5/E34F26" },
       { name: "CSS", logo: "https://cdn.simpleicons.org/css3/1572B6" },
@@ -60,99 +63,91 @@ const softSkills = [
   { label: "Time Management", icon: "⏱️" },
 ];
 
-function SkillCard({ skill, index }: { skill: { name: string; logo: string | null }; index: number }) {
+function SkillPill({ skill, accent }: { skill: { name: string; logo: string | null }; accent: string }) {
   return (
     <div
-      className="group/card flex-shrink-0 flex items-center gap-3 px-5 py-3 rounded-full border transition-all duration-200 hover:scale-105"
+      className="group/pill inline-flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium border transition-all duration-200 hover:-translate-y-0.5"
       style={{
         background: "hsl(var(--card))",
         borderColor: "hsl(var(--border))",
-        boxShadow: "0 2px 10px hsl(var(--brand-orange) / 0.05)",
+        color: "hsl(var(--foreground))",
+        boxShadow: "0 1px 3px hsl(var(--brand-orange) / 0.05)",
       }}
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.borderColor = "hsl(var(--brand-orange) / 0.5)";
-        (e.currentTarget as HTMLElement).style.boxShadow = "0 6px 20px hsl(var(--brand-orange) / 0.12)";
+        (e.currentTarget as HTMLElement).style.borderColor = `hsl(var(--${accent}))`;
+        (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 12px hsl(var(--brand-orange) / 0.12)";
       }}
       onMouseLeave={(e) => {
         (e.currentTarget as HTMLElement).style.borderColor = "hsl(var(--border))";
-        (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 10px hsl(var(--brand-orange) / 0.05)";
+        (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 3px hsl(var(--brand-orange) / 0.05)";
       }}
     >
       {skill.logo ? (
         <img
           src={skill.logo}
           alt={skill.name}
-          className="w-6 h-6 object-contain flex-shrink-0 transition-transform duration-200 group-hover/card:scale-110"
+          className="w-5 h-5 object-contain flex-shrink-0 transition-transform duration-200 group-hover/pill:scale-110"
           onError={(e) => {
             (e.currentTarget as HTMLImageElement).style.display = "none";
           }}
         />
       ) : (
         <div
-          className="w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-bold flex-shrink-0"
-          style={{ background: "hsl(var(--brand-orange) / 0.15)", color: "hsl(var(--brand-orange))" }}
+          className="w-5 h-5 rounded flex items-center justify-center text-[9px] font-bold flex-shrink-0"
+          style={{ background: "hsl(var(--brand-orange-light))", color: "hsl(var(--brand-orange-dark))" }}
         >
           {skill.name.slice(0, 2).toUpperCase()}
         </div>
       )}
-      <span className="text-sm font-semibold whitespace-nowrap" style={{ color: "hsl(var(--foreground))" }}>
-        {skill.name}
-      </span>
+      <span className="whitespace-nowrap">{skill.name}</span>
     </div>
   );
 }
 
-function MarqueeRow({
+function SkillCategory({
   group,
-  reverse = false,
-  speed = 35,
+  index,
 }: {
   group: (typeof skillGroups)[0];
-  reverse?: boolean;
-  speed?: number;
+  index: number;
 }) {
-  const track = [...group.skills, ...group.skills, ...group.skills, ...group.skills];
-  const [isPaused, setIsPaused] = useState(false);
+  const Icon = group.icon;
 
   return (
     <div
-      className="reveal"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      className={`reveal delay-${(index + 1) * 100} portfolio-card relative overflow-hidden group/category`}
     >
-      {/* Category label */}
-      <div className="flex items-center gap-3 mb-4">
+      {/* Top accent bar */}
+      <div
+        className="absolute top-0 left-0 right-0 h-1"
+        style={{
+          background: `linear-gradient(90deg, hsl(var(--${group.accent})), hsl(var(--brand-amber)))`,
+        }}
+      />
+
+      {/* Header */}
+      <div className="flex items-center gap-3 mb-5 pb-4 border-b" style={{ borderColor: "hsl(var(--border))" }}>
         <div
-          className="w-9 h-9 rounded-xl flex items-center justify-center text-lg"
+          className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover/category:scale-110"
           style={{ background: "hsl(var(--brand-orange-light))" }}
         >
-          {group.icon}
+          <Icon className="w-5 h-5" style={{ color: "hsl(var(--brand-orange-dark))" }} />
         </div>
-        <h3 className="font-semibold text-base" style={{ color: "hsl(var(--foreground))" }}>
-          {group.category}
-        </h3>
-        <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, hsl(var(--brand-orange) / 0.3), transparent)" }} />
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-base" style={{ color: "hsl(var(--foreground))" }}>
+            {group.category}
+          </h3>
+          <p className="text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>
+            {group.skills.length} tools
+          </p>
+        </div>
       </div>
 
-      {/* Marquee track with mask */}
-      <div
-        className="relative overflow-hidden py-2"
-        style={{
-          maskImage: "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
-        }}
-      >
-        <div
-          className="flex gap-4 w-max"
-          style={{
-            animation: `${reverse ? "marquee-reverse" : "marquee"} ${speed}s linear infinite`,
-            animationPlayState: isPaused ? "paused" : "running",
-          }}
-        >
-          {track.map((skill, idx) => (
-            <SkillCard key={`${skill.name}-${idx}`} skill={skill} index={idx} />
-          ))}
-        </div>
+      {/* Skills */}
+      <div className="flex flex-wrap gap-2">
+        {group.skills.map((skill) => (
+          <SkillPill key={skill.name} skill={skill} accent={group.accent} />
+        ))}
       </div>
     </div>
   );
@@ -160,10 +155,10 @@ function MarqueeRow({
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-pad overflow-hidden" style={{ background: "hsl(var(--section-warm))" }}>
+    <section id="skills" className="section-pad" style={{ background: "hsl(var(--section-warm))" }}>
       <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-14">
           <div className="section-divider mx-auto mb-4 reveal" />
           <h2
             className="text-4xl md:text-5xl font-bold reveal delay-100"
@@ -176,16 +171,16 @@ export default function Skills() {
           </p>
         </div>
 
-        {/* Marquee rows */}
-        <div className="space-y-10">
-          <MarqueeRow group={skillGroups[0]} speed={40} />
-          <MarqueeRow group={skillGroups[1]} reverse speed={45} />
-          <MarqueeRow group={skillGroups[2]} speed={50} />
+        {/* Skills Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skillGroups.map((group, index) => (
+            <SkillCategory key={group.category} group={group} index={index} />
+          ))}
         </div>
 
         {/* Soft Skills + CTA banner */}
         <div
-          className="mt-16 rounded-2xl p-6 md:p-8 reveal delay-300"
+          className="mt-12 rounded-2xl p-6 md:p-8 reveal delay-300"
           style={{
             background: "linear-gradient(135deg, hsl(var(--brand-orange) / 0.08), hsl(var(--brand-amber) / 0.06))",
             border: "1px solid hsl(var(--brand-orange) / 0.15)",
@@ -197,7 +192,7 @@ export default function Skills() {
                 className="w-12 h-12 rounded-xl flex items-center justify-center text-xl"
                 style={{ background: "hsl(var(--brand-orange-light))" }}
               >
-                💡
+                <LayoutGrid className="w-6 h-6" style={{ color: "hsl(var(--brand-orange-dark))" }} />
               </div>
               <div>
                 <h4 className="font-semibold text-sm" style={{ color: "hsl(var(--foreground))" }}>
