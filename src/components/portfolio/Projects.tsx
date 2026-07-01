@@ -161,74 +161,128 @@ export default function Projects() {
             {projects.map((proj, i) => (
               <div
                 key={i}
-                className={`portfolio-card flex flex-col flex-shrink-0 w-80 reveal delay-${i * 150 + 100} ${
-                  proj.highlight ? "border-2" : ""
-                }`}
-                style={
-                  proj.highlight
-                    ? { borderColor: "hsl(var(--brand-orange) / 0.5)" }
-                    : {}
-                }
+                className={`group flex flex-col flex-shrink-0 w-80 rounded-2xl overflow-hidden bg-card border reveal delay-${i * 150 + 100}`}
+                style={{
+                  borderColor: proj.highlight
+                    ? "hsl(var(--brand-orange) / 0.5)"
+                    : "hsl(var(--border))",
+                  borderWidth: proj.highlight ? 2 : 1,
+                  boxShadow: "0 2px 12px hsl(var(--brand-orange) / 0.06)",
+                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
+                  (e.currentTarget as HTMLElement).style.boxShadow =
+                    "0 14px 34px hsl(var(--brand-orange) / 0.18)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                  (e.currentTarget as HTMLElement).style.boxShadow =
+                    "0 2px 12px hsl(var(--brand-orange) / 0.06)";
+                }}
               >
-                {proj.highlight && (
+                {/* Cover */}
+                <div
+                  className="relative w-full aspect-[16/10] overflow-hidden"
+                  style={{ background: proj.image ? "transparent" : proj.accent }}
+                >
+                  {proj.image ? (
+                    <img
+                      src={proj.image}
+                      alt={proj.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <>
+                      <div
+                        className="absolute inset-0 opacity-40"
+                        style={{
+                          backgroundImage:
+                            "radial-gradient(circle at 20% 30%, hsl(0 0% 100% / 0.35) 0%, transparent 45%), radial-gradient(circle at 80% 70%, hsl(0 0% 100% / 0.2) 0%, transparent 45%)",
+                        }}
+                      />
+                      <div
+                        className="absolute inset-0 opacity-20"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(hsl(0 0% 100% / 0.15) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 100% / 0.15) 1px, transparent 1px)",
+                          backgroundSize: "22px 22px",
+                        }}
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="text-6xl drop-shadow-md">{proj.emoji}</span>
+                      </div>
+                    </>
+                  )}
+
+                  {proj.highlight && (
+                    <div
+                      className="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-md"
+                      style={{
+                        background: "hsl(var(--brand-orange))",
+                        color: "hsl(0 0% 100%)",
+                      }}
+                    >
+                      Featured
+                    </div>
+                  )}
+
                   <div
-                    className="text-xs font-semibold px-2 py-0.5 rounded-full self-start mb-3"
+                    className="absolute bottom-3 left-3 w-11 h-11 rounded-xl flex items-center justify-center backdrop-blur-md"
                     style={{
-                      background: "hsl(var(--brand-orange))",
-                      color: "hsl(0 0% 100%)",
+                      background: "hsl(0 0% 100% / 0.92)",
+                      color: "hsl(var(--brand-orange))",
+                      border: "1px solid hsl(var(--brand-orange) / 0.2)",
+                      boxShadow: "0 4px 12px hsl(0 0% 0% / 0.08)",
                     }}
                   >
-                    Featured
+                    {proj.icon}
                   </div>
-                )}
+                </div>
 
+                {/* Body */}
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="font-bold text-base mb-0.5">{proj.title}</h3>
+                  <p
+                    className="text-xs font-medium mb-3"
+                    style={{ color: "hsl(var(--brand-orange))" }}
+                  >
+                    {proj.subtitle}
+                  </p>
+                  <p
+                    className="text-sm leading-relaxed flex-1 mb-4"
+                    style={{ color: "hsl(var(--foreground) / 0.68)" }}
+                  >
+                    {proj.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {proj.tags.map((t) => (
+                      <span key={t} className="skill-badge">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={proj.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold mt-auto transition-colors"
+                    style={{ color: "hsl(var(--brand-orange))" }}
+                  >
+                    View on GitHub <ExternalLink size={12} />
+                  </a>
+                </div>
+
+                {/* Bottom accent bar */}
                 <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
+                  className="h-1 w-full"
                   style={{
-                    background: "hsl(var(--brand-orange-light))",
-                    color: "hsl(var(--brand-orange))",
+                    background:
+                      "linear-gradient(90deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)))",
                   }}
-                >
-                  {proj.icon}
-                </div>
-
-                <h3 className="font-bold text-base mb-0.5">{proj.title}</h3>
-                <p
-                  className="text-xs font-medium mb-3"
-                  style={{ color: "hsl(var(--brand-orange))" }}
-                >
-                  {proj.subtitle}
-                </p>
-                <p
-                  className="text-sm leading-relaxed flex-1 mb-5"
-                  style={{ color: "hsl(var(--foreground) / 0.68)" }}
-                >
-                  {proj.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {proj.tags.map((t) => (
-                    <span key={t} className="skill-badge">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href={proj.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold mt-auto transition-colors"
-                  style={{ color: "hsl(var(--brand-orange))" }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.color = "hsl(var(--brand-orange-dark))")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.color = "hsl(var(--brand-orange))")
-                  }
-                >
-                  View on GitHub <ExternalLink size={12} />
-                </a>
+                />
               </div>
             ))}
           </div>
