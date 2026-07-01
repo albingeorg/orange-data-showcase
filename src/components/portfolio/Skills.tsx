@@ -1,5 +1,3 @@
-import { Sparkles, ArrowRight, LayoutGrid } from "lucide-react";
-
 type Skill = { name: string; logo: string | null };
 
 const allSkills: Skill[] = [
