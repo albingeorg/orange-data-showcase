@@ -129,56 +129,6 @@ export default function Skills() {
           <MarqueeRow skills={allSkills} direction="left" />
           <MarqueeRow skills={rowTwo} direction="right" />
         </div>
-
-        <div
-          className="mt-12 rounded-2xl p-6 md:p-8 reveal delay-300"
-          style={{
-            background: "linear-gradient(135deg, hsl(var(--brand-orange) / 0.08), hsl(var(--brand-amber) / 0.06))",
-            border: "1px solid hsl(var(--brand-orange) / 0.15)",
-          }}
-        >
-          <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
-            <div className="flex items-center gap-3 md:border-r md:pr-8" style={{ borderColor: "hsl(var(--border))" }}>
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center text-xl"
-                style={{ background: "hsl(var(--brand-orange-light))" }}
-              >
-                <LayoutGrid className="w-6 h-6" style={{ color: "hsl(var(--brand-orange-dark))" }} />
-              </div>
-              <div>
-                <h4 className="font-semibold text-sm" style={{ color: "hsl(var(--foreground))" }}>
-                  Soft Skills
-                </h4>
-                <p className="text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>
-                  Beyond the code
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {softSkills.map((s) => (
-                <span
-                  key={s.label}
-                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium border transition-all duration-200 cursor-default hover:scale-105"
-                  style={{
-                    borderColor: "hsl(var(--brand-orange) / 0.25)",
-                    color: "hsl(var(--brand-orange-dark))",
-                    background: "hsl(var(--card))",
-                  }}
-                >
-                  <span>{s.icon}</span>
-                  {s.label}
-                </span>
-              ))}
-            </div>
-
-            <div className="md:ml-auto flex items-center gap-2 text-xs font-medium" style={{ color: "hsl(var(--brand-orange-dark))" }}>
-              <Sparkles className="w-4 h-4" />
-              <span>Always learning new tools</span>
-              <ArrowRight className="w-4 h-4" />
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
