@@ -36,14 +36,6 @@ const rowTwo: Skill[] = [
   { name: "Streamlit", logo: "https://cdn.simpleicons.org/streamlit/FF4B4B" },
 ];
 
-const softSkills = [
-  { label: "Leadership", icon: "🎯" },
-  { label: "Event Management", icon: "📅" },
-  { label: "Technical Writing", icon: "✍️" },
-  { label: "Public Speaking", icon: "🎤" },
-  { label: "Time Management", icon: "⏱️" },
-];
-
 function SkillTile({ skill }: { skill: Skill }) {
   return (
     <div className="flex flex-col items-center gap-3 mx-4 md:mx-6 shrink-0 group">
