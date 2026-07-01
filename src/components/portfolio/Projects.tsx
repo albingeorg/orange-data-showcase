@@ -1,9 +1,24 @@
 import { useRef, useState, useEffect } from "react";
 import { ExternalLink, Github, FileQuestion, TrendingUp, ChevronLeft, ChevronRight } from "lucide-react";
 
-const projects = [
+type Project = {
+  icon: JSX.Element;
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  highlight: boolean;
+  link: string;
+  image?: string;
+  emoji: string;
+  accent: string;
+};
+
+const projects: Project[] = [
   {
     icon: <Github size={22} />,
+    emoji: "🤖",
+    accent: "linear-gradient(135deg, hsl(24 95% 60%), hsl(38 95% 65%))",
     title: "GitHub Explainer",
     subtitle: "LLM-Powered Repository Chatbot",
     description:
@@ -11,9 +26,12 @@ const projects = [
     tags: ["LangChain", "Hugging Face", "FAISS", "Gemini API", "Flask", "RAG"],
     highlight: true,
     link: "https://github.com/albingeorg",
+    // image: githubExplainerImg,
   },
   {
     icon: <FileQuestion size={22} />,
+    emoji: "📝",
+    accent: "linear-gradient(135deg, hsl(20 90% 62%), hsl(30 92% 68%))",
     title: "Interview Question Creator",
     subtitle: "Automated Q&A from PDFs",
     description:
@@ -21,9 +39,12 @@ const projects = [
     tags: ["FastAPI", "LangChain", "Sentence Transformers", "FAISS", "Bootstrap"],
     highlight: false,
     link: "https://github.com/albingeorg",
+    // image: interviewCreatorImg,
   },
   {
     icon: <TrendingUp size={22} />,
+    emoji: "📈",
+    accent: "linear-gradient(135deg, hsl(28 92% 58%), hsl(42 94% 66%))",
     title: "Financial Stock Analysis",
     subtitle: "RAG-Powered Market Intelligence",
     description:
@@ -31,6 +52,7 @@ const projects = [
     tags: ["LlamaIndex", "Gemini API", "Vector DB", "Streamlit", "RAG"],
     highlight: false,
     link: "https://github.com/albingeorg",
+    // image: stockAnalysisImg,
   },
 ];
 
