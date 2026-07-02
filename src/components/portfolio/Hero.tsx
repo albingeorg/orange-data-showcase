@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 import profilePhoto from "@/assets/profile.jpg";
 import { Github, Linkedin, Mail, ChevronDown, Code2 } from "lucide-react";
