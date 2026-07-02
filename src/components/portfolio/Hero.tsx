@@ -1,34 +1,8 @@
-import { useRef } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
-import profilePhoto from "@/assets/profile.jpg";
+import profilePhoto from "@/assets/profile-cutout.png";
 import { Github, Linkedin, Mail, ChevronDown, Code2 } from "lucide-react";
 
 export default function Hero() {
-  const photoRef = useRef<HTMLDivElement>(null);
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = photoRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    const ry = x * 18;
-    const rx = -y * 18;
-    el.style.setProperty("--rx", `${rx}deg`);
-    el.style.setProperty("--ry", `${ry}deg`);
-    el.style.transform = `translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
-    el.style.animationPlayState = "paused";
-  };
-
-  const handleLeave = () => {
-    const el = photoRef.current;
-    if (!el) return;
-    el.style.setProperty("--rx", `0deg`);
-    el.style.setProperty("--ry", `0deg`);
-    el.style.transform = "";
-    el.style.animationPlayState = "running";
-  };
-
   const scrollDown = () =>
     document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" });
 
