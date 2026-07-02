@@ -1,8 +1,34 @@
+import { useRef } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 import profilePhoto from "@/assets/profile.jpg";
 import { Github, Linkedin, Mail, ChevronDown, Code2 } from "lucide-react";
 
 export default function Hero() {
+  const photoRef = useRef<HTMLDivElement>(null);
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = photoRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const ry = x * 18;
+    const rx = -y * 18;
+    el.style.setProperty("--rx", `${rx}deg`);
+    el.style.setProperty("--ry", `${ry}deg`);
+    el.style.transform = `translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+    el.style.animationPlayState = "paused";
+  };
+
+  const handleLeave = () => {
+    const el = photoRef.current;
+    if (!el) return;
+    el.style.setProperty("--rx", `0deg`);
+    el.style.setProperty("--ry", `0deg`);
+    el.style.transform = "";
+    el.style.animationPlayState = "running";
+  };
+
   const scrollDown = () =>
     document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" });
 
@@ -137,44 +163,94 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ── Right: Profile photo ── */}
-          <div className="flex-shrink-0 reveal delay-200">
-            <div className="relative">
-              {/* Decorative corner accent */}
+          {/* ── Right: Profile photo (3D pop) ── */}
+          <div className="flex-shrink-0 reveal delay-200 photo-3d-wrap">
+            <div
+              ref={photoRef}
+              className="photo-3d relative"
+              onMouseMove={handleMove}
+              onMouseLeave={handleLeave}
+              style={{ transformStyle: "preserve-3d" }}
+            >
+              {/* Spinning conic ring behind */}
               <div
-                className="absolute -inset-2 rounded-2xl opacity-40"
+                className="photo-ring absolute -inset-4 rounded-3xl opacity-70"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)), transparent 40%, hsl(var(--brand-orange)) 80%)",
+                  filter: "blur(14px)",
+                  transform: "translateZ(-40px)",
+                }}
+              />
+              {/* Pulsing orange glow */}
+              <div
+                className="photo-glow absolute -bottom-6 -right-6 w-32 h-32 rounded-full blur-2xl"
+                style={{ background: "hsl(var(--brand-orange))", transform: "translateZ(-20px)" }}
+              />
+              <div
+                className="photo-glow absolute -top-6 -left-6 w-20 h-20 rounded-full blur-xl opacity-70"
+                style={{ background: "hsl(var(--brand-amber))", transform: "translateZ(-20px)" }}
+              />
+
+              {/* Corner gradient accent */}
+              <div
+                className="absolute -inset-2 rounded-2xl opacity-50"
                 style={{
                   background:
                     "linear-gradient(135deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)), transparent 60%)",
+                  transform: "translateZ(10px)",
                 }}
               />
-              {/* Bottom-right orange accent blob */}
+
+              {/* Photo (popped forward) */}
               <div
-                className="absolute -bottom-5 -right-5 w-28 h-28 rounded-full blur-2xl opacity-40"
-                style={{ background: "hsl(var(--brand-orange))" }}
-              />
-              {/* Top-left subtle accent */}
-              <div
-                className="absolute -top-4 -left-4 w-16 h-16 rounded-full blur-xl opacity-25"
-                style={{ background: "hsl(var(--brand-amber))" }}
-              />
-              {/* Photo */}
-              <div
-                className="relative w-56 h-64 md:w-72 md:h-80 lg:w-80 lg:h-96 rounded-2xl overflow-hidden"
+                className="photo-3d-inner relative w-56 h-64 md:w-72 md:h-80 lg:w-80 lg:h-96 rounded-2xl overflow-hidden"
                 style={{
                   boxShadow:
-                    "0 8px 40px hsl(var(--brand-orange) / 0.25), 0 2px 12px hsl(0 0% 0% / 0.12)",
+                    "0 30px 60px -20px hsl(var(--brand-orange) / 0.45), 0 18px 40px -15px hsl(0 0% 0% / 0.25)",
                   border: "4px solid hsl(0 0% 100%)",
                 }}
               >
                 <img
                   src={profilePhoto}
                   alt="Albin George"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top pointer-events-none select-none"
+                  draggable={false}
                 />
+                {/* Sheen sweep */}
+                <div
+                  className="absolute inset-0 pointer-events-none opacity-40 mix-blend-overlay"
+                  style={{
+                    background:
+                      "linear-gradient(120deg, transparent 30%, hsl(0 0% 100% / 0.35) 50%, transparent 70%)",
+                  }}
+                />
+              </div>
+
+              {/* Floating badge chips (parallax depth) */}
+              <div
+                className="absolute -left-6 top-6 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white shadow-lg"
+                style={{
+                  color: "hsl(var(--brand-orange-dark))",
+                  border: "1px solid hsl(var(--brand-orange) / 0.25)",
+                  transform: "translateZ(70px)",
+                }}
+              >
+                ⚡ AI / ML
+              </div>
+              <div
+                className="absolute -right-5 bottom-10 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white shadow-lg"
+                style={{
+                  color: "hsl(var(--brand-orange-dark))",
+                  border: "1px solid hsl(var(--brand-orange) / 0.25)",
+                  transform: "translateZ(70px)",
+                }}
+              >
+                🧠 LLM · RAG
               </div>
             </div>
           </div>
+
 
         </div>
       </div>
