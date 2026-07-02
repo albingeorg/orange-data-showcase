@@ -285,26 +285,33 @@
   .delay-400 { transition-delay: 400ms; }
   .delay-500 { transition-delay: 500ms; }
 
-  /* 3D float + pop animations for hero photo */
-  @keyframes float3d {
-    0%, 100% { transform: translateY(0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-    50%      { transform: translateY(-10px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  /* Hero cutout photo animations */
+  @keyframes photoFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
   }
-  @keyframes glowPulse {
-    0%, 100% { opacity: 0.35; transform: scale(1); }
-    50%      { opacity: 0.6;  transform: scale(1.08); }
+  @keyframes blobMorph {
+    0%, 100% { border-radius: 45% 55% 50% 50% / 50% 45% 55% 50%; transform: rotate(0deg) scale(1); }
+    50%      { border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%; transform: rotate(6deg) scale(1.03); }
   }
   @keyframes ringSpin {
     to { transform: rotate(360deg); }
   }
-  .photo-3d-wrap { perspective: 1200px; }
-  .photo-3d {
-    transform-style: preserve-3d;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
-    animation: float3d 6s ease-in-out infinite;
+  @keyframes orbitSpin {
+    to { transform: rotate(-360deg); }
   }
-  .photo-3d-inner { transform: translateZ(40px); transform-style: preserve-3d; }
-  .photo-glow { animation: glowPulse 4s ease-in-out infinite; }
-  .photo-ring { animation: ringSpin 14s linear infinite; }
+  @keyframes chipFloatA {
+    0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+    50%      { transform: translate(-6px, -10px) rotate(-2deg); }
+  }
+  @keyframes chipFloatB {
+    0%, 100% { transform: translate(0, 0) rotate(4deg); }
+    50%      { transform: translate(8px, 8px) rotate(2deg); }
+  }
+  .photo-float  { animation: photoFloat 5s ease-in-out infinite; }
+  .photo-blob   { animation: blobMorph 12s ease-in-out infinite; }
+  .photo-ring   { animation: ringSpin 18s linear infinite; }
+  .photo-orbit  { animation: orbitSpin 22s linear infinite; }
+  .chip-float-a { animation: chipFloatA 4s ease-in-out infinite; }
+  .chip-float-b { animation: chipFloatB 5s ease-in-out infinite; }
 }
