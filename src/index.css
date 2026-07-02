@@ -284,4 +284,27 @@
   .delay-300 { transition-delay: 300ms; }
   .delay-400 { transition-delay: 400ms; }
   .delay-500 { transition-delay: 500ms; }
+
+  /* 3D float + pop animations for hero photo */
+  @keyframes float3d {
+    0%, 100% { transform: translateY(0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+    50%      { transform: translateY(-10px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50%      { opacity: 0.6;  transform: scale(1.08); }
+  }
+  @keyframes ringSpin {
+    to { transform: rotate(360deg); }
+  }
+  .photo-3d-wrap { perspective: 1200px; }
+  .photo-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+    animation: float3d 6s ease-in-out infinite;
+  }
+  .photo-3d-inner { transform: translateZ(40px); transform-style: preserve-3d; }
+  .photo-glow { animation: glowPulse 4s ease-in-out infinite; }
+  .photo-ring { animation: ringSpin 14s linear infinite; }
 }
