@@ -137,93 +137,77 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ── Right: Profile photo (3D pop) ── */}
-          <div className="flex-shrink-0 reveal delay-200 photo-3d-wrap">
-            <div
-              ref={photoRef}
-              className="photo-3d relative"
-              onMouseMove={handleMove}
-              onMouseLeave={handleLeave}
-              style={{ transformStyle: "preserve-3d" }}
-            >
-              {/* Spinning conic ring behind */}
+          {/* ── Right: Cutout profile photo with floating animation ── */}
+          <div className="flex-shrink-0 reveal delay-200">
+            <div className="relative w-64 h-72 md:w-80 md:h-96 lg:w-96 lg:h-[28rem]">
+              {/* Backdrop blob */}
               <div
-                className="photo-ring absolute -inset-4 rounded-3xl opacity-70"
+                className="absolute inset-0 rounded-[45%_55%_50%_50%/50%_45%_55%_50%] photo-blob"
                 style={{
                   background:
-                    "conic-gradient(from 0deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)), transparent 40%, hsl(var(--brand-orange)) 80%)",
-                  filter: "blur(14px)",
-                  transform: "translateZ(-40px)",
-                }}
-              />
-              {/* Pulsing orange glow */}
-              <div
-                className="photo-glow absolute -bottom-6 -right-6 w-32 h-32 rounded-full blur-2xl"
-                style={{ background: "hsl(var(--brand-orange))", transform: "translateZ(-20px)" }}
-              />
-              <div
-                className="photo-glow absolute -top-6 -left-6 w-20 h-20 rounded-full blur-xl opacity-70"
-                style={{ background: "hsl(var(--brand-amber))", transform: "translateZ(-20px)" }}
-              />
-
-              {/* Corner gradient accent */}
-              <div
-                className="absolute -inset-2 rounded-2xl opacity-50"
-                style={{
-                  background:
-                    "linear-gradient(135deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)), transparent 60%)",
-                  transform: "translateZ(10px)",
-                }}
-              />
-
-              {/* Photo (popped forward) */}
-              <div
-                className="photo-3d-inner relative w-56 h-64 md:w-72 md:h-80 lg:w-80 lg:h-96 rounded-2xl overflow-hidden"
-                style={{
+                    "radial-gradient(circle at 30% 30%, hsl(var(--brand-orange) / 0.9), hsl(var(--brand-amber) / 0.7) 55%, hsl(var(--brand-orange-light)) 100%)",
                   boxShadow:
-                    "0 30px 60px -20px hsl(var(--brand-orange) / 0.45), 0 18px 40px -15px hsl(0 0% 0% / 0.25)",
-                  border: "4px solid hsl(0 0% 100%)",
+                    "0 30px 80px -20px hsl(var(--brand-orange) / 0.45)",
                 }}
-              >
-                <img
-                  src={profilePhoto}
-                  alt="Albin George"
-                  className="w-full h-full object-cover object-top pointer-events-none select-none"
-                  draggable={false}
+              />
+
+              {/* Spinning conic ring */}
+              <div
+                className="absolute -inset-3 rounded-full opacity-30 photo-ring pointer-events-none"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, hsl(var(--brand-orange)), transparent 35%, hsl(var(--brand-amber)) 65%, transparent 100%)",
+                  filter: "blur(18px)",
+                }}
+              />
+
+              {/* Orbiting dots */}
+              <div className="absolute inset-0 photo-orbit pointer-events-none">
+                <span
+                  className="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full"
+                  style={{ background: "hsl(var(--brand-orange))", boxShadow: "0 0 12px hsl(var(--brand-orange))" }}
                 />
-                {/* Sheen sweep */}
-                <div
-                  className="absolute inset-0 pointer-events-none opacity-40 mix-blend-overlay"
-                  style={{
-                    background:
-                      "linear-gradient(120deg, transparent 30%, hsl(0 0% 100% / 0.35) 50%, transparent 70%)",
-                  }}
+                <span
+                  className="absolute bottom-4 right-2 w-2 h-2 rounded-full"
+                  style={{ background: "hsl(var(--brand-amber))", boxShadow: "0 0 10px hsl(var(--brand-amber))" }}
+                />
+                <span
+                  className="absolute top-1/3 -left-1 w-2.5 h-2.5 rounded-full"
+                  style={{ background: "hsl(var(--brand-orange))", boxShadow: "0 0 10px hsl(var(--brand-orange))" }}
                 />
               </div>
 
-              {/* Floating badge chips (parallax depth) */}
+              {/* Cutout photo (floating) */}
+              <img
+                src={profilePhoto}
+                alt="Albin George"
+                draggable={false}
+                className="relative z-10 w-full h-full object-contain object-bottom photo-float pointer-events-none select-none"
+                style={{ filter: "drop-shadow(0 20px 30px hsl(var(--brand-orange) / 0.35))" }}
+              />
+
+              {/* Floating chips */}
               <div
-                className="absolute -left-6 top-6 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white shadow-lg"
+                className="absolute left-0 top-10 z-20 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white shadow-lg chip-float-a"
                 style={{
                   color: "hsl(var(--brand-orange-dark))",
                   border: "1px solid hsl(var(--brand-orange) / 0.25)",
-                  transform: "translateZ(70px)",
                 }}
               >
                 ⚡ AI / ML
               </div>
               <div
-                className="absolute -right-5 bottom-10 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white shadow-lg"
+                className="absolute right-0 bottom-16 z-20 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white shadow-lg chip-float-b"
                 style={{
                   color: "hsl(var(--brand-orange-dark))",
                   border: "1px solid hsl(var(--brand-orange) / 0.25)",
-                  transform: "translateZ(70px)",
                 }}
               >
                 🧠 LLM · RAG
               </div>
             </div>
           </div>
+
 
 
         </div>
