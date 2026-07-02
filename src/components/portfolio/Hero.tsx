@@ -137,73 +137,33 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ── Right: Cutout profile photo with floating animation ── */}
+          {/* ── Right: Professional profile photo ── */}
           <div className="flex-shrink-0 reveal delay-200">
-            <div className="relative w-64 h-72 md:w-80 md:h-96 lg:w-96 lg:h-[28rem]">
-              {/* Backdrop blob */}
+            <div className="relative w-64 h-72 md:w-80 md:h-96 lg:w-96 lg:h-[28rem] p-3">
+              {/* Corner gradient accent */}
               <div
-                className="absolute inset-0 rounded-[45%_55%_50%_50%/50%_45%_55%_50%] photo-blob"
+                className="absolute -top-3 -right-3 w-full h-full rounded-3xl"
                 style={{
                   background:
-                    "radial-gradient(circle at 30% 30%, hsl(var(--brand-orange) / 0.9), hsl(var(--brand-amber) / 0.7) 55%, hsl(var(--brand-orange-light)) 100%)",
+                    "linear-gradient(135deg, hsl(var(--brand-orange)) 0%, hsl(var(--brand-amber)) 100%)",
+                  opacity: 0.35,
+                }}
+              />
+
+              {/* Main frame */}
+              <div
+                className="relative w-full h-full rounded-2xl overflow-hidden bg-white border-4 border-white shadow-2xl"
+                style={{
                   boxShadow:
-                    "0 30px 80px -20px hsl(var(--brand-orange) / 0.45)",
-                }}
-              />
-
-              {/* Spinning conic ring */}
-              <div
-                className="absolute -inset-3 rounded-full opacity-30 photo-ring pointer-events-none"
-                style={{
-                  background:
-                    "conic-gradient(from 0deg, hsl(var(--brand-orange)), transparent 35%, hsl(var(--brand-amber)) 65%, transparent 100%)",
-                  filter: "blur(18px)",
-                }}
-              />
-
-              {/* Orbiting dots */}
-              <div className="absolute inset-0 photo-orbit pointer-events-none">
-                <span
-                  className="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full"
-                  style={{ background: "hsl(var(--brand-orange))", boxShadow: "0 0 12px hsl(var(--brand-orange))" }}
-                />
-                <span
-                  className="absolute bottom-4 right-2 w-2 h-2 rounded-full"
-                  style={{ background: "hsl(var(--brand-amber))", boxShadow: "0 0 10px hsl(var(--brand-amber))" }}
-                />
-                <span
-                  className="absolute top-1/3 -left-1 w-2.5 h-2.5 rounded-full"
-                  style={{ background: "hsl(var(--brand-orange))", boxShadow: "0 0 10px hsl(var(--brand-orange))" }}
-                />
-              </div>
-
-              {/* Cutout photo (floating) */}
-              <img
-                src={profilePhoto}
-                alt="Albin George"
-                draggable={false}
-                className="relative z-10 w-full h-full object-contain object-bottom photo-float pointer-events-none select-none"
-                style={{ filter: "drop-shadow(0 20px 30px hsl(var(--brand-orange) / 0.35))" }}
-              />
-
-              {/* Floating chips */}
-              <div
-                className="absolute left-0 top-10 z-20 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white shadow-lg chip-float-a"
-                style={{
-                  color: "hsl(var(--brand-orange-dark))",
-                  border: "1px solid hsl(var(--brand-orange) / 0.25)",
+                    "0 24px 60px -20px hsl(var(--brand-orange) / 0.35), 0 4px 12px hsl(0 0% 0% / 0.08)",
                 }}
               >
-                ⚡ AI / ML
-              </div>
-              <div
-                className="absolute right-0 bottom-16 z-20 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white shadow-lg chip-float-b"
-                style={{
-                  color: "hsl(var(--brand-orange-dark))",
-                  border: "1px solid hsl(var(--brand-orange) / 0.25)",
-                }}
-              >
-                🧠 LLM · RAG
+                <img
+                  src={profileAsset.url}
+                  alt="Albin George"
+                  draggable={false}
+                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700 ease-out"
+                />
               </div>
             </div>
           </div>
