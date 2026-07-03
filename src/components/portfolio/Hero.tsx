@@ -150,27 +150,24 @@ export default function Hero() {
                 }}
               />
 
-              {/* Gradient border wrapper */}
+              {/* Single clean frame */}
               <div
-                className="relative w-full h-full rounded-[1.75rem] p-[3px]"
+                className="relative w-full h-full rounded-[1.5rem] overflow-hidden bg-white"
                 style={{
-                  background:
-                    "linear-gradient(135deg, hsl(var(--brand-orange)) 0%, hsl(var(--brand-amber)) 50%, hsl(var(--brand-orange) / 0.4) 100%)",
+                  border: "1px solid hsl(var(--brand-orange) / 0.25)",
                   boxShadow:
                     "0 30px 60px -25px hsl(var(--brand-orange) / 0.45), 0 8px 20px hsl(0 0% 0% / 0.08)",
                 }}
               >
-                {/* Inner white padding frame */}
-                <div className="w-full h-full rounded-[1.6rem] bg-white p-2">
-                  <div className="w-full h-full rounded-[1.35rem] overflow-hidden">
-                    <img
-                      src={profileAsset.url}
-                      alt="Albin George"
-                      draggable={false}
-                      className="w-full h-full object-cover object-top transition-transform duration-[900ms] ease-out hover:scale-[1.06]"
-                    />
-                  </div>
-                </div>
+                <img
+                  src={profileAsset.url}
+                  alt="Albin George"
+                  draggable={false}
+                  className="w-full h-full object-cover object-top transition-transform duration-[900ms] ease-out hover:scale-[1.06]"
+                />
+              </div>
+            </div>
+          </div>
               </div>
 
               {/* Floating accent badge */}
