@@ -168,34 +168,7 @@ export default function Hero() {
               </div>
             </div>
           </div>
-              </div>
 
-              {/* Floating accent badge */}
-              <div
-                className="absolute -bottom-4 -left-4 flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold bg-white shadow-lg badge-float"
-                style={{
-                  border: "1px solid hsl(var(--brand-orange) / 0.25)",
-                  color: "hsl(var(--brand-orange-dark))",
-                }}
-              >
-                <span
-                  className="w-2 h-2 rounded-full animate-pulse"
-                  style={{ background: "hsl(var(--brand-orange))" }}
-                />
-                Available for Hire
-              </div>
-
-              {/* Corner dot accent */}
-              <div
-                className="absolute -top-3 -right-3 w-6 h-6 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(135deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)))",
-                  boxShadow: "0 6px 16px hsl(var(--brand-orange) / 0.5)",
-                }}
-              />
-            </div>
-          </div>
 
 
 
