@@ -137,37 +137,24 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ── Right: Professional profile photo ── */}
-          <div className="flex-shrink-0 reveal delay-200">
-            <div className="relative w-64 h-80 md:w-80 md:h-96 lg:w-[22rem] lg:h-[28rem] photo-hover">
-              {/* Soft ambient glow */}
-              <div
-                aria-hidden
-                className="absolute -inset-6 rounded-[2rem] blur-2xl opacity-60"
-                style={{
-                  background:
-                    "radial-gradient(60% 60% at 50% 40%, hsl(var(--brand-orange) / 0.35), transparent 70%)",
-                }}
+          {/* ── Right: Profile photo ── */}
+          <div className="flex-shrink-0 self-center reveal delay-200">
+            <div
+              className="w-64 h-80 md:w-80 md:h-96 lg:w-[22rem] lg:h-[28rem] rounded-[1.5rem] overflow-hidden bg-white"
+              style={{
+                border: "1px solid hsl(var(--brand-orange) / 0.25)",
+                boxShadow: "0 18px 40px -20px hsl(var(--brand-orange) / 0.25)",
+              }}
+            >
+              <img
+                src={profileAsset.url}
+                alt="Albin George"
+                draggable={false}
+                className="w-full h-full object-cover object-top"
               />
-
-              {/* Single clean frame */}
-              <div
-                className="relative w-full h-full rounded-[1.5rem] overflow-hidden bg-white"
-                style={{
-                  border: "1px solid hsl(var(--brand-orange) / 0.25)",
-                  boxShadow:
-                    "0 30px 60px -25px hsl(var(--brand-orange) / 0.45), 0 8px 20px hsl(0 0% 0% / 0.08)",
-                }}
-              >
-                <img
-                  src={profileAsset.url}
-                  alt="Albin George"
-                  draggable={false}
-                  className="w-full h-full object-cover object-top transition-transform duration-[900ms] ease-out hover:scale-[1.06]"
-                />
-              </div>
             </div>
           </div>
+
 
 
 
