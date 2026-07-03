@@ -139,32 +139,64 @@ export default function Hero() {
 
           {/* ── Right: Professional profile photo ── */}
           <div className="flex-shrink-0 reveal delay-200">
-            <div className="relative w-64 h-72 md:w-80 md:h-96 lg:w-96 lg:h-[28rem] p-3">
-              {/* Corner gradient accent */}
+            <div className="relative w-64 h-80 md:w-80 md:h-96 lg:w-[22rem] lg:h-[28rem] photo-hover">
+              {/* Soft ambient glow */}
               <div
-                className="absolute -top-3 -right-3 w-full h-full rounded-3xl"
+                aria-hidden
+                className="absolute -inset-6 rounded-[2rem] blur-2xl opacity-60"
                 style={{
                   background:
-                    "linear-gradient(135deg, hsl(var(--brand-orange)) 0%, hsl(var(--brand-amber)) 100%)",
-                  opacity: 0.35,
+                    "radial-gradient(60% 60% at 50% 40%, hsl(var(--brand-orange) / 0.35), transparent 70%)",
                 }}
               />
 
-              {/* Main frame */}
+              {/* Gradient border wrapper */}
               <div
-                className="relative w-full h-full rounded-2xl overflow-hidden bg-white border-4 border-white shadow-2xl"
+                className="relative w-full h-full rounded-[1.75rem] p-[3px]"
                 style={{
+                  background:
+                    "linear-gradient(135deg, hsl(var(--brand-orange)) 0%, hsl(var(--brand-amber)) 50%, hsl(var(--brand-orange) / 0.4) 100%)",
                   boxShadow:
-                    "0 24px 60px -20px hsl(var(--brand-orange) / 0.35), 0 4px 12px hsl(0 0% 0% / 0.08)",
+                    "0 30px 60px -25px hsl(var(--brand-orange) / 0.45), 0 8px 20px hsl(0 0% 0% / 0.08)",
                 }}
               >
-                <img
-                  src={profileAsset.url}
-                  alt="Albin George"
-                  draggable={false}
-                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700 ease-out"
-                />
+                {/* Inner white padding frame */}
+                <div className="w-full h-full rounded-[1.6rem] bg-white p-2">
+                  <div className="w-full h-full rounded-[1.35rem] overflow-hidden">
+                    <img
+                      src={profileAsset.url}
+                      alt="Albin George"
+                      draggable={false}
+                      className="w-full h-full object-cover object-top transition-transform duration-[900ms] ease-out hover:scale-[1.06]"
+                    />
+                  </div>
+                </div>
               </div>
+
+              {/* Floating accent badge */}
+              <div
+                className="absolute -bottom-4 -left-4 flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold bg-white shadow-lg badge-float"
+                style={{
+                  border: "1px solid hsl(var(--brand-orange) / 0.25)",
+                  color: "hsl(var(--brand-orange-dark))",
+                }}
+              >
+                <span
+                  className="w-2 h-2 rounded-full animate-pulse"
+                  style={{ background: "hsl(var(--brand-orange))" }}
+                />
+                Available for Hire
+              </div>
+
+              {/* Corner dot accent */}
+              <div
+                className="absolute -top-3 -right-3 w-6 h-6 rounded-full"
+                style={{
+                  background:
+                    "linear-gradient(135deg, hsl(var(--brand-orange)), hsl(var(--brand-amber)))",
+                  boxShadow: "0 6px 16px hsl(var(--brand-orange) / 0.5)",
+                }}
+              />
             </div>
           </div>
 
