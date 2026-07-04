@@ -140,18 +140,20 @@ export default function Hero() {
           {/* ── Right: Profile photo ── */}
           <div className="flex-shrink-0 self-center reveal delay-200">
             <div
-              className="w-64 h-80 md:w-80 md:h-96 lg:w-[22rem] lg:h-[28rem] rounded-[1.5rem] overflow-hidden bg-white"
+              className="w-64 h-80 md:w-80 md:h-96 lg:w-[22rem] lg:h-[28rem] rounded-[1.5rem] p-1 bg-white"
               style={{
-                border: "1px solid hsl(var(--brand-orange) / 0.25)",
+                border: "2px solid hsl(var(--brand-orange))",
                 boxShadow: "0 18px 40px -20px hsl(var(--brand-orange) / 0.25)",
               }}
             >
-              <img
-                src={profileAsset.url}
-                alt="Albin George"
-                draggable={false}
-                className="w-full h-full object-cover object-top"
-              />
+              <div className="w-full h-full rounded-[1.25rem] overflow-hidden bg-white">
+                <img
+                  src={profileAsset.url}
+                  alt="Albin George"
+                  draggable={false}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
             </div>
           </div>
 
