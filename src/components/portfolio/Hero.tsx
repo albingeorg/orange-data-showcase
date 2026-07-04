@@ -14,7 +14,14 @@ export default function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, hsl(24 95% 53% / 0.06) 0%, hsl(0 0% 100%) 50%, hsl(38 92% 50% / 0.05) 100%)",
+              "linear-gradient(135deg, hsl(24 95% 53% / 0.12) 0%, hsl(0 0% 100%) 45%, hsl(38 92% 50% / 0.10) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle at 75% 35%, hsl(24 95% 53% / 0.14) 0%, transparent 45%)",
           }}
         />
         <img
