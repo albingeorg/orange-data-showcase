@@ -14,7 +14,14 @@ export default function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, hsl(24 95% 53% / 0.06) 0%, hsl(0 0% 100%) 50%, hsl(38 92% 50% / 0.05) 100%)",
+              "linear-gradient(135deg, hsl(24 95% 53% / 0.12) 0%, hsl(0 0% 100%) 45%, hsl(38 92% 50% / 0.10) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle at 75% 35%, hsl(24 95% 53% / 0.14) 0%, transparent 45%)",
           }}
         />
         <img
@@ -140,10 +147,11 @@ export default function Hero() {
           {/* ── Right: Profile photo ── */}
           <div className="flex-shrink-0 self-center reveal delay-200">
             <div
-              className="w-64 h-80 md:w-80 md:h-96 lg:w-[22rem] lg:h-[28rem] rounded-[1.5rem] p-1 bg-white"
+              className="w-60 h-72 sm:w-64 sm:h-80 md:w-72 md:h-96 lg:w-80 lg:h-[26rem] rounded-[1.5rem] p-1 bg-white"
               style={{
-                border: "2px solid hsl(var(--brand-orange))",
-                boxShadow: "0 18px 40px -20px hsl(var(--brand-orange) / 0.25)",
+                border: "2.5px solid hsl(var(--brand-orange))",
+                boxShadow:
+                  "0 20px 44px -20px hsl(var(--brand-orange) / 0.35), 0 0 0 8px hsl(var(--brand-orange) / 0.08)",
               }}
             >
               <div className="w-full h-full rounded-[1.25rem] overflow-hidden bg-white">
@@ -151,16 +159,11 @@ export default function Hero() {
                   src={profileAsset.url}
                   alt="Albin George"
                   draggable={false}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
             </div>
           </div>
-
-
-
-
-
         </div>
       </div>
 
