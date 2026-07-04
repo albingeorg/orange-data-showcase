@@ -1,5 +1,5 @@
 import heroBg from "@/assets/hero-bg.jpg";
-import profileAsset from "@/assets/profile.png.asset.json";
+import profileAsset from "@/assets/profile.jpg.asset.json";
 import { Github, Linkedin, Mail, ChevronDown, Code2 } from "lucide-react";
 
 export default function Hero() {
