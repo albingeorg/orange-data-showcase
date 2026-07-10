@@ -211,7 +211,7 @@ export default function Projects() {
             {filteredProjects.map((proj, i) => (
               <div
                 key={proj.title}
-                className={`group flex flex-col flex-shrink-0 w-80 rounded-2xl overflow-hidden bg-card border reveal ${delayClasses[i % delayClasses.length]}`}
+                className={`group flex flex-col flex-shrink-0 w-80 rounded-2xl overflow-hidden bg-card border`}
                 style={{
                   borderColor: proj.highlight
                     ? "hsl(var(--brand-orange) / 0.5)"
