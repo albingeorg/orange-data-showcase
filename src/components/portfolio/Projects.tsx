@@ -135,9 +135,7 @@ export default function Projects() {
                 key={btn.key}
                 onClick={() => setFilter(btn.key)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 border ${
-                  active
-                    ? "shadow-md"
-                    : "hover:border-[hsl(var(--brand-orange))] hover:text-[hsl(var(--brand-orange))]"
+                  active ? "shadow-md" : ""
                 }`}
                 style={{
                   background: active
