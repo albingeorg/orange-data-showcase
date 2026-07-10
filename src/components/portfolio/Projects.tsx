@@ -12,6 +12,7 @@ type Project = {
   image?: string;
   emoji: string;
   accent: string;
+  category: "ai-ml" | "genai";
 };
 
 const projects: Project[] = [
@@ -26,6 +27,7 @@ const projects: Project[] = [
     tags: ["LangChain", "Hugging Face", "FAISS", "Gemini API", "Flask", "RAG"],
     highlight: true,
     link: "https://github.com/albingeorg",
+    category: "genai",
     // image: githubExplainerImg,
   },
   {
@@ -39,6 +41,7 @@ const projects: Project[] = [
     tags: ["FastAPI", "LangChain", "Sentence Transformers", "FAISS", "Bootstrap"],
     highlight: false,
     link: "https://github.com/albingeorg",
+    category: "ai-ml",
     // image: interviewCreatorImg,
   },
   {
@@ -52,14 +55,28 @@ const projects: Project[] = [
     tags: ["LlamaIndex", "Gemini API", "Vector DB", "Streamlit", "RAG"],
     highlight: false,
     link: "https://github.com/albingeorg",
+    category: "ai-ml",
     // image: stockAnalysisImg,
   },
 ];
+
+const filterLabels: { key: "all" | "ai-ml" | "genai"; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "ai-ml", label: "AI/ML" },
+  { key: "genai", label: "GenAI" },
+];
+
+const delayClasses = ["delay-100", "delay-200", "delay-300"];
 
 export default function Projects() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [filter, setFilter] = useState<"all" | "ai-ml" | "genai">("all");
+
+  const filteredProjects = projects.filter(
+    (p) => filter === "all" || p.category === filter
+  );
 
   const checkScroll = () => {
     const el = scrollRef.current;
@@ -80,6 +97,10 @@ export default function Projects() {
     };
   }, []);
 
+  useEffect(() => {
+    checkScroll();
+  }, [filter]);
+
   const scroll = (dir: "left" | "right") => {
     const el = scrollRef.current;
     if (!el) return;
@@ -89,7 +110,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section-pad bg-background">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-14">
+        <div className="text-center mb-10">
           <div className="section-divider mx-auto mb-4 reveal" />
           <h2
             className="text-4xl md:text-5xl font-bold reveal delay-100"
@@ -103,6 +124,35 @@ export default function Projects() {
           >
             End-to-end AI systems — from embeddings to production deployment.
           </p>
+        </div>
+
+        {/* Filter buttons */}
+        <div className="flex justify-center flex-wrap gap-3 mb-10 reveal delay-300">
+          {filterLabels.map((btn) => {
+            const active = filter === btn.key;
+            return (
+              <button
+                key={btn.key}
+                onClick={() => setFilter(btn.key)}
+                className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 border ${
+                  active ? "shadow-md" : ""
+                }`}
+                style={{
+                  background: active
+                    ? "hsl(var(--brand-orange))"
+                    : "hsl(var(--background))",
+                  color: active
+                    ? "hsl(0 0% 100%)"
+                    : "hsl(var(--foreground))",
+                  borderColor: active
+                    ? "transparent"
+                    : "hsl(var(--border))",
+                }}
+              >
+                {btn.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Scroll container with arrows */}
@@ -158,10 +208,10 @@ export default function Projects() {
               scrollbarColor: "hsl(var(--brand-orange) / 0.4) hsl(var(--brand-orange-light))",
             }}
           >
-            {projects.map((proj, i) => (
+            {filteredProjects.map((proj, i) => (
               <div
-                key={i}
-                className={`group flex flex-col flex-shrink-0 w-80 rounded-2xl overflow-hidden bg-card border reveal delay-${i * 150 + 100}`}
+                key={proj.title}
+                className={`group flex flex-col flex-shrink-0 w-80 rounded-2xl overflow-hidden bg-card border reveal ${delayClasses[i % delayClasses.length]}`}
                 style={{
                   borderColor: proj.highlight
                     ? "hsl(var(--brand-orange) / 0.5)"
