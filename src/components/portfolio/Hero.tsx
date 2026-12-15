@@ -1,5 +1,5 @@
 import heroBg from "@/assets/hero-bg.jpg";
-import profileAsset from "@/assets/profile.jpg.asset.json";
+import profileImg from "@/assets/profile.jpg";
 import { Github, Linkedin, Mail, ChevronDown, Code2 } from "lucide-react";
 
 export default function Hero() {
@@ -157,7 +157,7 @@ export default function Hero() {
             >
               <div className="w-full h-full rounded-[1.25rem] overflow-hidden bg-white">
                 <img
-                  src={profileAsset.url}
+                  src={profileImg}
                   alt="Albin George"
                   draggable={false}
                   className="w-full h-full object-cover object-center"
