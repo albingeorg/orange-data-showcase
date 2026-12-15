@@ -49,7 +49,7 @@ export default function Hero() {
                 className="w-2 h-2 rounded-full animate-pulse"
                 style={{ background: "hsl(var(--brand-orange))" }}
               />
-              Open to Opportunities · AI/ML Engineer
+              Data Scientist @ FloData Analytics
             </div>
 
             {/* Name */}
@@ -79,9 +79,10 @@ export default function Hero() {
               className="text-base md:text-lg leading-relaxed mb-8 max-w-xl reveal delay-300"
               style={{ color: "hsl(var(--foreground) / 0.7)" }}
             >
-              B.Tech CSE student at Bennett University (GPA 9.58 / 10) specialising
-              in machine learning, RAG pipelines, and scalable data engineering.
-              Previously interned at NIC & Celebel Technology.
+              Data Scientist with 1+ year of industry experience building
+              production-grade LLM, NLP, and ML systems — Text-to-SQL platforms,
+              document intelligence pipelines, AI agents, and predictive analytics
+              that cut manual effort by up to 90%.
             </p>
 
             {/* CTAs */}
@@ -171,8 +172,8 @@ export default function Hero() {
       <div className="absolute bottom-0 left-0 right-0 z-10 border-t border-border bg-white/80 backdrop-blur-md">
         <div className="container mx-auto px-6 py-4 grid grid-cols-3 gap-6 text-center">
           {[
-            { val: "9.58", label: "GPA / 10" },
-            { val: "3+", label: "Projects Shipped" },
+            { val: "1+ yr", label: "Industry Experience" },
+            { val: "9.57", label: "CGPA / 10" },
             { val: "Dean's List", label: "4× Semesters" },
           ].map((s) => (
             <div key={s.label}>

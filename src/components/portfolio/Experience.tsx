@@ -2,27 +2,45 @@ import { Briefcase } from "lucide-react";
 
 const experiences = [
   {
-    role: "Data Engineer Intern",
-    company: "Celebel Technology",
-    type: "Remote",
-    period: "Jun 2025 – Aug 2025",
+    role: "Data Scientist",
+    company: "FloData Analytics",
+    type: "Onsite · New Delhi",
+    period: "Mar 2026 – Present",
     bullets: [
-      "Worked with real-world data pipelines, optimising transformations using PySpark.",
-      "Contributed to ML model deployment workflows at scale.",
+      "Architected a production-grade Text-to-SQL platform enabling non-technical stakeholders to query large-scale real-estate databases, reducing SQL dependency by 90%.",
+      "Engineered a schema-aware SQL generation engine using LangGraph, vector retrieval, and multi-model orchestration, improving query accuracy by 70% while minimizing execution failures.",
+      "Developed an MCP (Model Context Protocol) server exposing property valuation models through reusable APIs, reducing downstream integration effort by 60%.",
+      "Developed predictive valuation models across 6+ cities, enabling investment analysis over thousands of property records with scalable ML pipelines.",
+      "Integrated predictive models, PostGIS geospatial features, and locality intelligence to generate location-aware price forecasts and rental insights in under 5 seconds.",
+      "Automated end-to-end analytics reporting workflows, reducing manual analysis effort by 80% and shortening reporting time from hours to seconds.",
+      "Fine-tuned Qwen LLMs for political analytics, improving voter-segmentation quality and downstream election outcome prediction.",
     ],
-    tags: ["PySpark", "Data Pipelines", "ML Deployment"],
+    tags: ["Text-to-SQL", "LangGraph", "MCP", "PostGIS", "LLM Fine-Tuning", "Predictive Modeling"],
+  },
+  {
+    role: "Data Scientist Intern",
+    company: "FloData Analytics",
+    type: "Onsite · New Delhi",
+    period: "Sep 2025 – Mar 2026",
+    bullets: [
+      "Built a production document intelligence pipeline covering OCR, page classification, entity extraction, validation, and schema mapping, reducing manual digitization effort by 85%.",
+      "Developed AWS Bedrock-powered extraction workflows to identify ownership records, transaction histories, legal documents, and property metadata from large scanned repositories.",
+      "Engineered an AI-powered records analytics assistant supporting semantic search, summarization, geospatial lookup, and natural-language querying, reducing information retrieval time by 90%.",
+      "Optimized ingestion and transformation pipelines using AWS S3, PostgreSQL, LangGraph, and Python, decreasing document processing turnaround time by 75%.",
+      "Built Random Forest-based property valuation models using geospatial feature engineering and locality clustering to improve real-estate price forecasting across Delhi-NCR.",
+    ],
+    tags: ["AWS Bedrock", "AWS S3", "OCR", "PostgreSQL", "LangGraph", "Random Forest"],
   },
   {
     role: "Machine Learning Intern",
     company: "NIC — National Informatics Centre",
-    type: "Onsite",
+    type: "Onsite · New Delhi",
     period: "Jun 2025 – Jul 2025",
     bullets: [
-      "Implemented a CNN-based computer vision model to detect potholes from road surface images.",
-      "Deployed ML models into a Flask-based government reporting dashboard for scalable inference.",
-      "Collaborated with NIC mentors to optimise model accuracy and integrate AI into production.",
+      "Developed and deployed a CNN-based pothole detection system through a Flask dashboard, enabling real-time inference and reducing manual road inspection effort by 60%.",
+      "Led the end-to-end ML lifecycle including data collection, preprocessing, model training, evaluation, and deployment for real-time road condition monitoring.",
     ],
-    tags: ["CNN", "Computer Vision", "Flask", "Government AI"],
+    tags: ["CNN", "Computer Vision", "Flask", "Deployment"],
   },
 ];
 

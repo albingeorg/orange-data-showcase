@@ -239,7 +239,7 @@ export default function Contact() {
           className="text-center mt-14 text-xs reveal delay-500"
           style={{ color: "hsl(var(--section-dark-fg) / 0.25)" }}
         >
-          © 2025 Albin George · Designed & built with care
+          © 2026 Albin George · Designed & built with care
         </p>
       </div>
     </section>

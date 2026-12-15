@@ -22,26 +22,27 @@ export default function About() {
               className="text-base leading-relaxed mb-5 reveal delay-200"
               style={{ color: "hsl(var(--foreground) / 0.72)" }}
             >
-              I'm a final-year B.Tech Computer Science student at Bennett University,
-              Greater Noida — consistently on the Dean's List with a 9.58 GPA. My
-              passion lies at the intersection of machine learning, large language
-              models, and production-grade data engineering.
+              I'm a Data Scientist at FloData Analytics, New Delhi, with 1+ year of
+              industry experience designing production-grade LLM, NLP, and machine
+              learning systems. I studied B.Tech Computer Science at Bennett
+              University (CGPA 9.57 / 10), where I made the Dean's List four times.
             </p>
             <p
               className="text-base leading-relaxed mb-8 reveal delay-300"
               style={{ color: "hsl(var(--foreground) / 0.72)" }}
             >
-              I've deployed real-world ML models at NIC (National Informatics Centre)
-              and built data pipelines at Celebel Technology. I love building RAG
-              systems, LLM-powered tools, and turning messy data into clear insights.
+              I build Text-to-SQL platforms, document intelligence pipelines, AI
+              agents, and predictive valuation models using Python, LangGraph, AWS,
+              and PostgreSQL. Before FloData, I deployed a CNN-based pothole
+              detection system at NIC (National Informatics Centre).
             </p>
 
             <div className="flex flex-wrap gap-3 reveal delay-400">
               <span className="skill-badge">
-                <MapPin size={12} className="mr-1" /> Greater Noida, India
+                <MapPin size={12} className="mr-1" /> New Delhi, India
               </span>
               <span className="skill-badge">
-                <Calendar size={12} className="mr-1" /> Sep 2022 – May 2026
+                <Calendar size={12} className="mr-1" /> Data Scientist since Mar 2026
               </span>
             </div>
           </div>
@@ -61,7 +62,7 @@ export default function About() {
                 school: "Bennett University",
                 location: "Greater Noida, UP",
                 period: "Sep 2022 – May 2026",
-                gpa: "GPA: 9.58 / 10",
+                gpa: "CGPA: 9.57 / 10",
                 courses: [
                   "Machine Learning",
                   "AI",

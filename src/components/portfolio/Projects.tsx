@@ -23,8 +23,8 @@ const projects: Project[] = [
     title: "GitHub Explainer",
     subtitle: "LLM-Powered Repository Chatbot",
     description:
-      "Built an LLM-powered chatbot that analyses GitHub repositories and explains functions interactively. Designed a RAG pipeline with LangChain, Hugging Face embeddings (all-MiniLM-L6-v2), and FAISS vector store, then integrated Google Gemini API for contextual Q&A.",
-    tags: ["LangChain", "Hugging Face", "FAISS", "Gemini API", "Flask", "RAG"],
+      "Codebase understanding tool that ingests GitHub repositories, chunks source files, and creates semantic embeddings with all-MiniLM-L6-v2 for repository-level search. Answers questions with FAISS, LangChain, and Gemini, giving grounded implementation explanations and improving developer productivity by ~25%.",
+    tags: ["LangChain", "FAISS", "Sentence Transformers", "Gemini API", "Streamlit", "RAG"],
     highlight: true,
     link: "https://github.com/albingeorg",
     category: "genai",
@@ -48,10 +48,10 @@ const projects: Project[] = [
     icon: <TrendingUp size={22} />,
     emoji: "📈",
     accent: "linear-gradient(135deg, hsl(28 92% 58%), hsl(42 94% 66%))",
-    title: "Financial Stock Analysis",
+    title: "Financial Stock Analysis Agent",
     subtitle: "RAG-Powered Market Intelligence",
     description:
-      "Implemented a RAG system combining LlamaIndex with Gemini API to analyse financial news and reports. Indexed stock-related articles into a vector database for retrieval-based competitor analysis and stock outlooks via a Streamlit interface.",
+      "AI-powered financial research assistant built with LlamaIndex and Gemini that automates market analysis, stock outlook generation, and competitor benchmarking. Persistent vector indexing cuts repeated query latency by 40%, with an interactive Streamlit dashboard for investment-risk analysis.",
     tags: ["LlamaIndex", "Gemini API", "Vector DB", "Streamlit", "RAG"],
     highlight: false,
     link: "https://github.com/albingeorg",
